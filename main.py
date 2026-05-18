@@ -197,10 +197,18 @@ def delete_dishes(chat_id, dish_name):
 def create_order(message):
     if message.content_type == "text":
         bot.send_message(message.chat.id, text=f"Вы указали адрес: {message.text}")
+        total_price = calculate_cart(message.chat.id)
+        bot.send_message(message.chat.id, text=f"Стоимость заказа {total_price}")
+        bot.send_message(message.chat.id, text="Оплата доступна только курьеру наличными")
+        bot.send_message(message.chat.id, text=f"Заказ принят в работу", reply_markup=generate_markup_kb())
     elif message.content_type == "location":
         coord1 = str(message.location.latitude)
         coord2 = str(message.location.longitude)
+        total_price = calculate_cart(message.chat.id)
         bot.send_message(message.chat.id, text=f"Вы указали адрес: {coord1}, {coord2}")
+        bot.send_message(message.chat.id, text=f"Стоимость заказа {total_price}")
+        bot.send_message(message.chat.id, text="Оплата доступна только курьеру наличными")
+        bot.send_message(message.chat.id, text=f"Заказ принят в работу", reply_markup=generate_markup_kb())
 
 
 def generate_markup_2():
